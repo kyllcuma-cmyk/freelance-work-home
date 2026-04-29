@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
 <title>ChatWork — Kerja Online, Penghasilan Nyata</title>
-<meta name="description" content="ChatWork - Platform kerja freelance online membalas chat dengan jadwal fleksibel. Langsung via WhatsApp, cukup modal HP, 100% gratis!">
-<meta name="keywords" content="kerja online, freelance chat, loker online, wfh, wa, whatsapp, part time, penghasilan tambahan">
+<meta name="description" content="Platform kerja freelance online: balas chat, buat email, hingga daftar e-wallet. Jadwal fleksibel, cukup modal HP, 100% gratis!">
+<meta name="keywords" content="kerja online, freelance chat, buat gmail, daftar gopay, wfh, wa, whatsapp, part time, penghasilan tambahan">
 <meta property="og:title" content="ChatWork — Kerja Online, Penghasilan Nyata">
-<meta property="og:description" content="Balas chat, dapat bayaran — dari HP-mu, kapan saja, di mana saja. Daftar gratis sekarang!">
+<meta property="og:description" content="Balas chat, buat Gmail, atau daftar GoPay dan dapat bayaran langsung dari HP-mu. Daftar gratis sekarang!">
 <meta property="og:type" content="website">
 
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -27,30 +27,35 @@
   --blue:#6366F1;
   --pink:#EC4899;
   --amber:#F59E0B;
+  --red:#FF5F57;
+  --cyan:#00C2FF;
   --text:#F8F8FF;
   --muted:rgba(248,248,255,0.48);
   --muted2:rgba(248,248,255,0.25);
-  --glow-g:rgba(0,217,165,0.15);
-  --glow-b:rgba(99,102,241,0.15);
 }
 html{scroll-behavior:smooth}
-body{
+html, body {
   background:var(--bg);
   color:var(--text);
   font-family:'Plus Jakarta Sans',sans-serif;
   font-weight:400;
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:0;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
 
-/* ── NOISE ── */
-body::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
-  opacity:.025;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+.app-wrapper {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
 }
 
-/* ── ORBS ── */
+/* ── NOISE & ORBS ── */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");}
 .orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;opacity:.55;}
 .orb1{width:600px;height:600px;background:radial-gradient(circle,var(--green) 0%,transparent 70%);top:-200px;left:-150px;animation:orbFloat1 18s ease-in-out infinite;}
 .orb2{width:500px;height:500px;background:radial-gradient(circle,var(--blue) 0%,transparent 70%);top:30%;right:-180px;animation:orbFloat2 22s ease-in-out infinite;}
@@ -62,7 +67,7 @@ body::after{
 /* ── NAVBAR ── */
 nav{
   position:fixed;top:16px;left:50%;transform:translateX(-50%);
-  width:calc(100% - 48px);max-width:1100px;
+  width:calc(100% - 32px);max-width:1100px;
   z-index:500;
   background:rgba(6,6,15,0.7);
   backdrop-filter:blur(20px) saturate(180%);
@@ -73,317 +78,140 @@ nav{
   animation:slideDown .8s cubic-bezier(.16,1,.3,1) both;
 }
 @keyframes slideDown{from{opacity:0;transform:translateX(-50%) translateY(-20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-.nav-logo{
-  display:flex;align-items:center;gap:10px;
-  font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;
-  text-decoration:none;color:var(--text);
-}
-.logo-icon{
-  width:34px;height:34px;border-radius:9px;
-  background:linear-gradient(135deg,var(--green),var(--blue));
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;box-shadow:0 4px 20px rgba(0,217,165,0.4);
-}
-.nav-pill{
-  display:flex;align-items:center;gap:6px;
-  background:rgba(0,217,165,0.08);
-  border:1px solid rgba(0,217,165,0.2);
-  border-radius:100px;padding:4px 14px 4px 8px;
-  font-size:12.5px;font-weight:500;color:var(--green);
-}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;text-decoration:none;color:var(--text);}
+.logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--blue));display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 20px rgba(0,217,165,0.4);}
+.nav-pill{display:flex;align-items:center;gap:6px;background:rgba(0,217,165,0.08);border:1px solid rgba(0,217,165,0.2);border-radius:100px;padding:4px 14px 4px 8px;font-size:12.5px;font-weight:500;color:var(--green);}
 .status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,217,165,.5)}60%{box-shadow:0 0 0 6px rgba(0,217,165,0)}}
 .nav-right{display:flex;align-items:center;gap:10px;}
-.nav-btn{
-  padding:9px 22px;border-radius:10px;font-size:13.5px;font-weight:600;
-  text-decoration:none;transition:all .2s;cursor:pointer;border:none;
-  font-family:'Plus Jakarta Sans',sans-serif;
-}
+.nav-btn{padding:9px 22px;border-radius:10px;font-size:13.5px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif;}
 .nav-btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);}
 .nav-btn-ghost:hover{color:var(--text);border-color:var(--border-bright);}
-.nav-btn-primary{
-  background:linear-gradient(135deg,var(--green),#00B88A);
-  color:#000;box-shadow:0 4px 20px rgba(0,217,165,0.3);
-}
+.nav-btn-primary{background:linear-gradient(135deg,var(--green),#00B88A);color:#000;box-shadow:0 4px 20px rgba(0,217,165,0.3);}
 .nav-btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,217,165,0.45);}
 
 /* ── HERO ── */
-.hero{
-  min-height:100vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  padding:140px 24px 80px;position:relative;text-align:center;
-}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid rgba(0,217,165,0.25);
-  background:rgba(0,217,165,0.06);
-  border-radius:100px;padding:7px 18px 7px 10px;
-  font-size:13px;font-weight:500;color:var(--green);
-  margin-bottom:32px;
-  animation:fadeUp .8s .2s both;
-}
-.hero-badge-icon{
-  background:rgba(0,217,165,0.15);border-radius:100px;
-  padding:3px 10px;font-size:12px;font-weight:600;
-  border:1px solid rgba(0,217,165,0.2);
-}
-.hero-h1{
-  font-family:'Outfit',sans-serif;
-  font-size:clamp(44px,8.5vw,96px);
-  font-weight:800;line-height:1.0;letter-spacing:-3px;
-  margin-bottom:10px;
-  animation:fadeUp .9s .35s both;
-}
-.hero-h1 .grad{
-  background:linear-gradient(135deg,var(--green) 0%,var(--blue) 50%,var(--green2) 100%);
-  background-size:200%;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  animation:gradShift 4s ease-in-out infinite;
-}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:140px 24px 80px;position:relative;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,217,165,0.25);background:rgba(0,217,165,0.06);border-radius:100px;padding:7px 18px 7px 10px;font-size:13px;font-weight:500;color:var(--green);margin-bottom:32px;animation:fadeUp .8s .2s both;}
+.hero-badge-icon{background:rgba(0,217,165,0.15);border-radius:100px;padding:3px 10px;font-size:12px;font-weight:600;border:1px solid rgba(0,217,165,0.2);}
+.hero-h1{font-family:'Outfit',sans-serif;font-size:clamp(40px,8.5vw,96px);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:10px;animation:fadeUp .9s .35s both;word-wrap:break-word;}
+.hero-h1 .grad{background:linear-gradient(135deg,var(--green) 0%,var(--blue) 50%,var(--green2) 100%);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradShift 4s ease-in-out infinite;}
 @keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero-h1 .line2{display:block;color:var(--text);}
-.hero-sub{
-  font-size:clamp(15px,2.2vw,19px);color:var(--muted);
-  max-width:560px;line-height:1.75;margin:24px auto 44px;
-  animation:fadeUp .9s .5s both;
-}
-.hero-actions{
-  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
-  animation:fadeUp .9s .65s both;margin-bottom:72px;
-}
-.btn-lg{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:15px 34px;border-radius:13px;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:15px;font-weight:600;text-decoration:none;
-  transition:all .25s;cursor:pointer;border:none;
-}
-.btn-green{
-  background:linear-gradient(135deg,var(--green),#00BF92);
-  color:#000;box-shadow:0 6px 30px rgba(0,217,165,0.35);
-}
+.hero-sub{font-size:clamp(14px,2.2vw,19px);color:var(--muted);max-width:620px;line-height:1.75;margin:24px auto 44px;animation:fadeUp .9s .5s both;}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .65s both;margin-bottom:72px;}
+.btn-lg{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 34px;border-radius:13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;text-decoration:none;transition:all .25s;cursor:pointer;border:none;}
+.btn-green{background:linear-gradient(135deg,var(--green),#00BF92);color:#000;box-shadow:0 6px 30px rgba(0,217,165,0.35);}
 .btn-green:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,217,165,0.5);}
-.btn-outline{
-  background:var(--card);color:var(--text);
-  border:1px solid var(--border-bright);
-  backdrop-filter:blur(10px);
-}
-.btn-outline:hover{background:var(--card-hover);border-color:rgba(255,255,255,0.2);transform:translateY(-1px);}
 
-/* ── HERO CARD MOCKUP ── */
-.hero-mockup{
-  width:100%;max-width:760px;
-  background:rgba(255,255,255,0.035);
-  border:1px solid var(--border-bright);
-  border-radius:20px;
-  backdrop-filter:blur(20px);
-  overflow:hidden;
-  box-shadow:0 40px 120px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.05);
-  animation:fadeUp 1s .8s both,floatCard 6s 2s ease-in-out infinite;
-}
+/* ── HERO MOCKUP ── */
+.hero-mockup{width:100%;max-width:760px;margin:0 auto;background:rgba(255,255,255,0.035);border:1px solid var(--border-bright);border-radius:20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;box-sizing:border-box;box-shadow:0 40px 120px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.05);animation:fadeUp 1s .8s both,floatCard 6s 2s ease-in-out infinite;}
 @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.mockup-bar{
-  display:flex;align-items:center;gap:8px;
-  padding:14px 20px;border-bottom:1px solid var(--border);
-  background:rgba(255,255,255,0.02);
-}
+.mockup-bar{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);}
 .mockup-dot{width:10px;height:10px;border-radius:50%;}
 .mockup-dot:nth-child(1){background:#FF5F57;}
 .mockup-dot:nth-child(2){background:#FEBC2E;}
 .mockup-dot:nth-child(3){background:#28C840;}
 .mockup-title{font-size:12.5px;color:var(--muted);margin-left:8px;font-weight:500;}
-.mockup-body{padding:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
-.mockup-stat{
-  background:rgba(255,255,255,0.04);border:1px solid var(--border);
-  border-radius:12px;padding:16px;
-}
+.mockup-body{padding:24px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px;width:100%;box-sizing:border-box;}
+.mockup-stat{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;}
 .ms-label{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;}
-.ms-val{font-family:'Outfit',sans-serif;font-size:26px;font-weight:700;}
+.ms-val{font-family:'Outfit',sans-serif;font-size:clamp(22px, 5vw, 26px);font-weight:700;word-break:break-word;}
 .ms-val.green{color:var(--green);}
 .ms-val.blue{color:#818CF8;}
 .ms-val.amber{color:var(--amber);}
-.ms-badge{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:11px;font-weight:600;border-radius:100px;
-  padding:2px 8px;margin-top:6px;
-}
+.ms-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:100px;padding:2px 8px;margin-top:6px;}
 .ms-badge.up{background:rgba(0,217,165,0.1);color:var(--green);}
 .ms-badge.neu{background:rgba(99,102,241,0.1);color:#818CF8;}
-.mockup-chats{
-  grid-column:1/-1;background:rgba(255,255,255,0.03);
-  border:1px solid var(--border);border-radius:12px;padding:16px;
-}
-.chat-row{
-  display:flex;align-items:center;gap:12px;
-  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);
-}
+.mockup-chats{grid-column:1/-1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0;box-sizing:border-box;text-align:left;}
+.chat-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);width:100%;box-sizing:border-box;}
 .chat-row:last-child{border:none;padding-bottom:0;}
-.chat-avatar{
-  width:32px;height:32px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:13px;flex-shrink:0;font-weight:600;
-}
-.chat-info{flex:1;min-width:0;}
+.chat-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-weight:600;}
+.chat-info{flex:1;min-width:0;overflow:hidden;}
 .chat-name{font-size:12.5px;font-weight:600;margin-bottom:2px;}
-.chat-msg{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-msg{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;display:block;}
 .chat-meta{text-align:right;flex-shrink:0;}
 .chat-time{font-size:11px;color:var(--muted2);}
-.chat-badge{
-  width:18px;height:18px;border-radius:50%;
-  background:var(--green);color:#000;
-  font-size:10px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-  margin-top:3px;margin-left:auto;
-}
+.chat-badge{width:18px;height:18px;border-radius:50%;background:var(--green);color:#000;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px;margin-left:auto;}
 
 /* ── SOCIAL PROOF FLOAT ── */
-.notif-float{
-  position:absolute;bottom:90px;left:5%;
-  background:rgba(6,6,15,0.85);
-  border:1px solid var(--border-bright);
-  border-radius:14px;padding:14px 18px;
-  backdrop-filter:blur(20px);
-  display:flex;align-items:center;gap:12px;
-  box-shadow:0 20px 60px rgba(0,0,0,0.5);
-  animation:fadeUp 1s 1.4s both,floatNotif 5s 3s ease-in-out infinite;
-  max-width:280px;
-}
+.notif-float{position:absolute;bottom:90px;left:5%;background:rgba(6,6,15,0.85);border:1px solid var(--border-bright);border-radius:14px;padding:14px 18px;backdrop-filter:blur(20px);display:flex;align-items:center;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:fadeUp 1s 1.4s both,floatNotif 5s 3s ease-in-out infinite;max-width:280px;}
 @keyframes floatNotif{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .notif-emoji{font-size:28px;}
-.notif-text{font-size:13px;}
+.notif-text{font-size:13px;text-align:left;}
 .notif-text strong{display:block;font-weight:600;margin-bottom:2px;}
 .notif-text span{color:var(--muted);font-size:12px;}
-
-.notif-float2{
-  position:absolute;top:140px;right:4%;
-  background:rgba(6,6,15,0.85);
-  border:1px solid var(--border-bright);
-  border-radius:14px;padding:12px 16px;
-  backdrop-filter:blur(20px);
-  display:flex;align-items:center;gap:10px;
-  box-shadow:0 20px 60px rgba(0,0,0,0.5);
-  animation:fadeUp 1s 1.8s both,floatNotif 7s 4s ease-in-out infinite;
-  max-width:220px;
-}
-.notif2-avatar{
-  width:36px;height:36px;border-radius:10px;
-  background:linear-gradient(135deg,var(--green),var(--blue));
-  display:flex;align-items:center;justify-content:center;font-size:16px;
-}
-.notif2-text{font-size:12.5px;}
+.notif-float2{position:absolute;top:140px;right:4%;background:rgba(6,6,15,0.85);border:1px solid var(--border-bright);border-radius:14px;padding:12px 16px;backdrop-filter:blur(20px);display:flex;align-items:center;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:fadeUp 1s 1.8s both,floatNotif 7s 4s ease-in-out infinite;max-width:220px;}
+.notif2-avatar{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--blue));display:flex;align-items:center;justify-content:center;font-size:16px;}
+.notif2-text{font-size:12.5px;text-align:left;}
 .notif2-text strong{display:block;font-weight:600;font-size:13px;}
 .notif2-text span{color:var(--green);font-size:12px;font-weight:600;}
 
-/* ── BRANDS / STATS ── */
-.stats-section{
-  position:relative;z-index:2;
-  padding:0 24px 100px;max-width:1100px;margin:0 auto;
-}
-.stats-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:1px;background:var(--border);
-  border:1px solid var(--border);border-radius:20px;overflow:hidden;
-}
-.stat-card{
-  background:var(--bg2);padding:36px 32px;
-  text-align:center;position:relative;overflow:hidden;
-  transition:background .3s;
-}
-.stat-card::before{
-  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:60%;height:1px;
-  background:linear-gradient(90deg,transparent,var(--green),transparent);
-}
+/* ── STATS & COMMON ── */
+.stats-section{position:relative;z-index:2;padding:0 24px 100px;max-width:1100px;margin:0 auto;}
+.stats-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.stat-card{background:var(--bg2);padding:36px 32px;text-align:center;position:relative;overflow:hidden;transition:background .3s;}
+.stat-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60%;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
 .stat-card:hover{background:var(--bg3);}
-.stat-num{
-  font-family:'Outfit',sans-serif;font-size:46px;font-weight:800;
-  background:linear-gradient(135deg,#fff 0%,var(--muted) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  display:block;line-height:1;
-}
+.stat-num{font-family:'Outfit',sans-serif;font-size:46px;font-weight:800;background:linear-gradient(135deg,#fff 0%,var(--muted) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1;}
 .stat-accent{color:var(--green);-webkit-text-fill-color:var(--green);}
 .stat-lbl{font-size:13px;color:var(--muted);margin-top:8px;font-weight:500;}
 
-/* ── SECTION COMMON ── */
 .section{padding:100px 24px;max-width:1100px;margin:0 auto;position:relative;z-index:2;}
-.section-eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
-  color:var(--green);margin-bottom:20px;
-}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:20px;}
 .section-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--green);}
-.section-h2{
-  font-family:'Outfit',sans-serif;
-  font-size:clamp(34px,5.5vw,58px);font-weight:800;
-  line-height:1.05;letter-spacing:-1.5px;margin-bottom:16px;
-}
-.section-h2 .hl{
-  background:linear-gradient(135deg,var(--green),var(--blue));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-.section-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:520px;}
+.section-h2{font-family:'Outfit',sans-serif;font-size:clamp(30px,5.5vw,58px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:16px;}
+.section-h2 .hl{background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.section-sub{font-size:15px;color:var(--muted);line-height:1.75;max-width:560px;}
 
-/* ── BENTO GRID ── */
-.bento{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  grid-template-rows:auto auto;
-  gap:12px;margin-top:56px;
-}
-.bento-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:18px;padding:28px;position:relative;overflow:hidden;
-  transition:all .3s cubic-bezier(.16,1,.3,1);
-  opacity:0;transform:translateY(24px);
-}
+/* ── JOB GRID ── */
+.job-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:20px;margin-top:56px;}
+.job-card{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:36px 32px;position:relative;transition:all .3s cubic-bezier(.16,1,.3,1);opacity:0;transform:translateY(24px);display:flex;flex-direction:column;}
+.job-card.vis{opacity:1;transform:translateY(0);}
+.job-card:hover{background:var(--bg3);border-color:var(--border-bright);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.job-icon-wrap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:24px;}
+.ji-wa{background:rgba(0,217,165,0.1);color:var(--green);border:1px solid rgba(0,217,165,0.2);}
+.ji-gmail{background:rgba(255,95,87,0.1);color:var(--red);border:1px solid rgba(255,95,87,0.2);}
+.ji-gopay{background:rgba(0,194,255,0.1);color:var(--cyan);border:1px solid rgba(0,194,255,0.2);}
+.job-title{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;}
+.job-desc{font-size:14px;color:var(--muted);line-height:1.7;flex-grow:1;}
+.job-price-wrap{margin:28px 0;padding-top:24px;border-top:1px solid var(--border);}
+.job-price-label{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:var(--muted);margin-bottom:8px;}
+.job-price{font-family:'Outfit',sans-serif;font-size:clamp(28px, 6vw, 36px);font-weight:800;line-height:1;}
+.jp-wa{color:var(--green);}
+.jp-gmail{color:var(--red);}
+.jp-gopay{color:var(--cyan);}
+.job-unit{font-size:14px;color:var(--muted);font-weight:500;}
+.btn-job{width:100%;padding:14px;border-radius:12px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:all .2s;border:none;cursor:pointer;}
+.btn-wa{background:rgba(0,217,165,0.1);color:var(--green);border:1px solid rgba(0,217,165,0.3);}
+.btn-wa:hover{background:var(--green);color:#000;}
+.btn-gmail{background:rgba(255,95,87,0.1);color:var(--red);border:1px solid rgba(255,95,87,0.3);}
+.btn-gmail:hover{background:var(--red);color:#fff;}
+.btn-gopay{background:rgba(0,194,255,0.1);color:var(--cyan);border:1px solid rgba(0,194,255,0.3);}
+.btn-gopay:hover{background:var(--cyan);color:#fff;}
+
+/* ── BENTO GRID (FITUR WA) ── */
+.bento{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));grid-template-rows:auto auto;gap:12px;margin-top:56px;}
+.bento-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;position:relative;overflow:hidden;transition:all .3s cubic-bezier(.16,1,.3,1);opacity:0;transform:translateY(24px);}
 .bento-card.vis{opacity:1;transform:translateY(0);}
 .bento-card:hover{background:var(--card-hover);border-color:var(--border-bright);transform:translateY(-3px);}
-.bento-card::after{
-  content:'';position:absolute;inset:0;border-radius:inherit;
-  background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),rgba(0,217,165,0.06),transparent 60%);
-  opacity:0;transition:opacity .3s;pointer-events:none;
-}
+.bento-card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),rgba(0,217,165,0.06),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;}
 .bento-card:hover::after{opacity:1;}
 .bento-wide{grid-column:span 2;}
 .bento-tall{grid-row:span 2;}
-.bento-icon{
-  width:44px;height:44px;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:20px;margin-bottom:20px;
-}
+.bento-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px;}
 .bi-green{background:rgba(0,217,165,0.1);border:1px solid rgba(0,217,165,0.2);}
 .bi-blue{background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);}
 .bi-pink{background:rgba(236,72,153,0.1);border:1px solid rgba(236,72,153,0.2);}
 .bi-amber{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);}
 .bento-title{font-family:'Outfit',sans-serif;font-size:19px;font-weight:700;margin-bottom:8px;}
 .bento-desc{font-size:14px;color:var(--muted);line-height:1.7;}
-.bento-big-num{
-  font-family:'Outfit',sans-serif;font-size:56px;font-weight:800;
-  color:var(--green);line-height:1;margin-top:16px;
-}
-.bento-tag{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(0,217,165,0.1);border:1px solid rgba(0,217,165,0.2);
-  border-radius:100px;padding:4px 12px;
-  font-size:12px;font-weight:600;color:var(--green);margin-top:12px;
-}
-/* Bento pill list */
-.bento-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
-.pill{
-  background:rgba(255,255,255,0.06);border:1px solid var(--border);
-  border-radius:100px;padding:5px 14px;font-size:12.5px;font-weight:500;
-}
-/* Chat preview in bento */
 .mini-chat{margin-top:16px;display:flex;flex-direction:column;gap:8px;}
 .mc-row{display:flex;gap:8px;align-items:flex-end;}
 .mc-row.r{flex-direction:row-reverse;}
-.mc-bubble{
-  max-width:75%;border-radius:12px;padding:9px 13px;
-  font-size:12.5px;line-height:1.5;
-}
+.mc-bubble{max-width:75%;border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.5;}
 .mc-bubble.l{background:rgba(255,255,255,0.07);border-radius:12px 12px 12px 3px;}
 .mc-bubble.r{background:linear-gradient(135deg,var(--green),#00BF92);color:#000;font-weight:500;border-radius:12px 12px 3px 12px;}
-/* Progress bar in bento */
 .progress-rows{margin-top:16px;display:flex;flex-direction:column;gap:12px;}
 .prog-row{display:flex;flex-direction:column;gap:6px;}
 .prog-label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:500;}
@@ -392,666 +220,561 @@ nav{
 .prog-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--green),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1);}
 .prog-fill.vis{transform:scaleX(1);}
 
-/* ── HOW IT WORKS ── */
-.steps-row{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
-  background:var(--border);border:1px solid var(--border);
-  border-radius:20px;overflow:hidden;margin-top:56px;
-}
-.step-card{
-  background:var(--bg2);padding:44px 36px;
-  position:relative;overflow:hidden;
-  transition:background .3s;
-  opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.16,1,.3,1);
-}
-.step-card.vis{opacity:1;transform:translateY(0);}
-.step-card:hover{background:var(--bg3);}
-.step-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--green),var(--blue));
-  transform:scaleX(0);transform-origin:left;transition:transform .5s;
-}
-.step-card:hover::before{transform:scaleX(1);}
-.step-num{
-  font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;
-  letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:24px;
-}
-.step-icon{font-size:36px;margin-bottom:16px;display:block;}
-.step-title{font-family:'Outfit',sans-serif;font-size:21px;font-weight:700;margin-bottom:12px;}
-.step-desc{font-size:14px;color:var(--muted);line-height:1.75;}
-
 /* ── INCOME CALCULATOR ── */
-.calc-wrap{
-  background:var(--card);border:1px solid var(--border-bright);
-  border-radius:24px;padding:52px;margin-top:56px;
-  position:relative;overflow:hidden;
-}
-.calc-wrap::before{
-  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:400px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--green),transparent);
-}
-.calc-wrap::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(0,217,165,0.06),transparent);
-  pointer-events:none;
-}
+.calc-wrap{background:var(--card);border:1px solid var(--border-bright);border-radius:24px;padding:52px;margin-top:56px;position:relative;overflow:hidden;}
+.calc-wrap::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:400px;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
+.calc-wrap::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(0,217,165,0.06),transparent);pointer-events:none;}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
-.calc-left{}
-.calc-right{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:18px;padding:36px;text-align:center;
-}
+.calc-right{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:36px;text-align:center;}
 .calc-result-label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:12px;}
-.calc-result-num{
-  font-family:'Outfit',sans-serif;font-size:56px;font-weight:800;
-  background:linear-gradient(135deg,var(--green),var(--blue));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  line-height:1;
-}
+.calc-result-num{font-family:'Outfit',sans-serif;font-size:clamp(32px, 8vw, 56px);font-weight:800;background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;word-break:break-word;}
 .calc-result-period{font-size:14px;color:var(--muted);margin-top:8px;}
 .calc-result-monthly{margin-top:24px;padding-top:24px;border-top:1px solid var(--border);}
 .calc-result-monthly-label{font-size:12px;color:var(--muted);margin-bottom:6px;}
-.calc-result-monthly-num{
-  font-family:'Outfit',sans-serif;font-size:30px;font-weight:700;color:var(--text);
-}
+.calc-result-monthly-num{font-family:'Outfit',sans-serif;font-size:clamp(22px, 6vw, 30px);font-weight:700;color:var(--text);word-break:break-word;}
 .range-group{margin-bottom:32px;}
 .range-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
 .range-label{font-size:14px;font-weight:600;}
-.range-val{
-  font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:var(--green);
-  background:rgba(0,217,165,0.08);border:1px solid rgba(0,217,165,0.2);
-  border-radius:8px;padding:2px 12px;
-}
-input[type=range]{
-  width:100%;-webkit-appearance:none;
-  height:5px;border-radius:100px;
-  background:rgba(255,255,255,0.08);outline:none;cursor:pointer;
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;
-  width:20px;height:20px;border-radius:50%;
-  background:linear-gradient(135deg,var(--green),#00BF92);
-  box-shadow:0 0 0 4px rgba(0,217,165,0.2);
-  cursor:pointer;transition:box-shadow .2s;
-}
+.range-val{font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:var(--green);background:rgba(0,217,165,0.08);border:1px solid rgba(0,217,165,0.2);border-radius:8px;padding:2px 12px;}
+
+/* SLIDER UMUM (HIJAU) */
+input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:100px;background:rgba(255,255,255,0.08);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--green),#00BF92);box-shadow:0 0 0 4px rgba(0,217,165,0.2);cursor:pointer;transition:box-shadow .2s;}
 input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 8px rgba(0,217,165,0.15);}
-input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:100px;}
+
+/* SLIDER MERAH (GMAIL) */
+input[type=range].slider-red::-webkit-slider-thumb{background:linear-gradient(135deg, var(--red), #ff8f8a);box-shadow:0 0 0 4px rgba(255,95,87,0.2);}
+input[type=range].slider-red::-webkit-slider-thumb:hover{box-shadow:0 0 0 8px rgba(255,95,87,0.15);}
 .range-note{font-size:12.5px;color:var(--muted);margin-top:8px;}
 
-/* ── FAQ ACCORDION / CARDS ── */
-.faq-grid {
-  display:flex; flex-direction:column; gap:16px; margin-top:40px;
-}
-.faq-card {
-  background:var(--card); border:1px solid var(--border);
-  border-radius:16px; padding:28px;
-  transition:all .3s;
-}
-.faq-card:hover {
-  background:var(--card-hover); border-color:var(--border-bright);
-}
-.faq-q {
-  font-family:'Outfit',sans-serif; font-size:18px; font-weight:600; margin-bottom:10px; color:var(--text);
-}
-.faq-a {
-  font-size:14.5px; color:var(--muted); line-height:1.7;
-}
+/* ── GMAIL & GOPAY SPECIFIC SECTIONS ── */
+.special-job-wrap{background:var(--card);border:1px solid var(--border-bright);border-radius:24px;padding:48px;margin-top:40px;position:relative;overflow:hidden;}
+.sjw-red::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:300px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);}
+.sjw-cyan::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:300px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
 
-/* ── TESTIMONIALS ── */
-.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
-.testi-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:18px;padding:28px;
-  transition:all .3s;
-  opacity:0;transform:translateY(20px);
-}
+.steps-row-alt{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px;margin-top:32px;}
+.step-alt-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;opacity:0;transform:translateY(20px);transition:all .5s;}
+.step-alt-card.vis{opacity:1;transform:translateY(0);}
+.step-alt-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;}
+.sai-red{background:rgba(255,95,87,0.1);color:var(--red);border:1px solid rgba(255,95,87,0.2);}
+.sai-cyan{background:rgba(0,194,255,0.1);color:var(--cyan);border:1px solid rgba(0,194,255,0.2);}
+.step-alt-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;}
+.step-alt-desc{font-size:13.5px;color:var(--muted);line-height:1.6;}
+
+/* ── TESTIMONIALS & FAQ ── */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px;margin-top:56px;}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;transition:all .3s;opacity:0;transform:translateY(20px);}
 .testi-card.vis{opacity:1;transform:translateY(0);}
 .testi-card:hover{background:var(--card-hover);border-color:var(--border-bright);transform:translateY(-3px);}
 .testi-stars{color:var(--amber);font-size:14px;margin-bottom:16px;letter-spacing:2px;}
 .testi-text{font-size:14.5px;line-height:1.75;color:var(--text);margin-bottom:20px;}
 .testi-author{display:flex;align-items:center;gap:12px;}
-.testi-avatar{
-  width:38px;height:38px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;font-weight:700;flex-shrink:0;
-}
+.testi-avatar{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;}
 .testi-name{font-size:13.5px;font-weight:600;}
 .testi-role{font-size:12px;color:var(--muted);}
 
-/* ── CTA ── */
-.cta-section{
-  position:relative;z-index:2;padding:0 24px 120px;
-  max-width:1100px;margin:0 auto;
-}
-.cta-box{
-  background:var(--bg2);border:1px solid var(--border-bright);
-  border-radius:28px;padding:80px 60px;text-align:center;
-  position:relative;overflow:hidden;
-}
-.cta-box::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,217,165,0.09),transparent 70%),
-             radial-gradient(ellipse 60% 50% at 80% 100%,rgba(99,102,241,0.07),transparent 60%);
-}
-.cta-box::after{
-  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:600px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--green),var(--blue),transparent);
-}
-.cta-inner{position:relative;}
-.cta-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(0,217,165,0.08);border:1px solid rgba(0,217,165,0.2);
-  border-radius:100px;padding:6px 16px;
-  font-size:12.5px;font-weight:600;color:var(--green);margin-bottom:28px;
-}
-.cta-h2{
-  font-family:'Outfit',sans-serif;
-  font-size:clamp(36px,5.5vw,62px);font-weight:800;
-  line-height:1.05;letter-spacing:-1.5px;margin-bottom:20px;
-}
-.cta-h2 .hl{
-  background:linear-gradient(135deg,var(--green),var(--blue));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-.cta-sub{font-size:16px;color:var(--muted);margin-bottom:44px;line-height:1.75;max-width:460px;margin-left:auto;margin-right:auto;}
-.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-.cta-contact-strip{
-  display:flex;align-items:center;justify-content:center;gap:32px;
-  margin-top:40px;padding-top:40px;border-top:1px solid var(--border);
-  flex-wrap:wrap;
-}
-.contact-chip{
-  display:flex;align-items:center;gap:10px;
-  font-size:14px;font-weight:500;color:var(--muted);
-  text-decoration:none;transition:color .2s;
-}
-.contact-chip:hover{color:var(--text);}
-.chip-icon{
-  width:34px;height:34px;border-radius:9px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;
-}
-.chip-wa{background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.2);}
-.chip-tt{background:rgba(255,0,80,0.1);border:1px solid rgba(255,0,80,0.15);}
+.faq-grid{display:flex; flex-direction:column; gap:16px; margin-top:40px;}
+.faq-card{background:var(--card); border:1px solid var(--border);border-radius:16px; padding:28px;transition:all .3s;}
+.faq-card:hover{background:var(--card-hover); border-color:var(--border-bright);}
+.faq-q{font-family:'Outfit',sans-serif; font-size:18px; font-weight:600; margin-bottom:10px; color:var(--text);}
+.faq-a{font-size:14.5px; color:var(--muted); line-height:1.7;}
 
-/* ── FOOTER ── */
-footer{
-  position:relative;z-index:2;
-  border-top:1px solid var(--border);
-  padding:40px 24px;max-width:1100px;margin:0 auto;
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
-}
+/* ── CTA & FOOTER ── */
+footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:40px 24px;max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
 .footer-left{display:flex;align-items:center;gap:10px;}
 .footer-copy{font-size:13px;color:var(--muted);}
 .footer-links{display:flex;flex-wrap:wrap;gap:20px;}
 .footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s;}
 .footer-links a:hover{color:var(--text);}
 
-/* ── FLOATING WA BTN ── */
-.fab{
-  position:fixed;bottom:28px;right:28px;z-index:800;
-  width:56px;height:56px;border-radius:16px;
-  background:linear-gradient(135deg,#25D366,#128C7E);
-  display:flex;align-items:center;justify-content:center;
-  font-size:26px;text-decoration:none;
-  box-shadow:0 8px 32px rgba(37,211,102,0.45);
-  transition:all .3s;
-  animation:fadeUp 1s 2s both;
-}
+.fab{position:fixed;bottom:28px;right:28px;z-index:800;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 8px 32px rgba(37,211,102,0.45);transition:all .3s;animation:fadeUp 1s 2s both;}
 .fab:hover{transform:scale(1.1) translateY(-2px);box-shadow:0 16px 48px rgba(37,211,102,0.55);}
-.fab-tooltip{
-  position:absolute;right:68px;top:50%;transform:translateY(-50%);
-  background:rgba(6,6,15,0.9);border:1px solid var(--border-bright);
-  border-radius:10px;padding:8px 14px;white-space:nowrap;
-  font-size:13px;font-weight:500;
-  opacity:0;transition:opacity .2s;pointer-events:none;
-  backdrop-filter:blur(10px);
-}
-.fab:hover .fab-tooltip{opacity:1;}
-
-/* ── ANIMATIONS ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── SCROLLBAR ── */
 ::-webkit-scrollbar{width:6px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:100px;}
 ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.2);}
 
-/* ── RESPONSIVE ── */
+/* ── KUNCI MOBILE FIX BIAR GAK MELER SAMA SEKALI ── */
 @media(max-width:900px){
   nav{top:12px;width:calc(100% - 32px);padding:12px 18px;}
   .nav-pill,.nav-btn-ghost{display:none;}
-  .hero{padding:120px 20px 60px;}
-  .bento{grid-template-columns:1fr;gap:10px;}
+  .hero{padding:120px 16px 60px;}
+  .section{padding:60px 16px;}
+  
+  .hero-mockup{border-radius:16px;}
+  .mockup-body{padding:16px; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:12px;}
+  .mockup-stat{padding:12px;}
+  
+  .stats-section {padding: 0 16px 60px;}
+  .stats-grid{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:1px;}
+  .stat-card{padding:24px 16px;}
+  .stat-num{font-size:32px;}
+  
+  .job-grid{grid-template-columns:minmax(0, 1fr);}
+  .job-card{padding:24px 20px;}
+  
+  .bento{grid-template-columns:minmax(0, 1fr);}
   .bento-wide,.bento-tall{grid-column:auto;grid-row:auto;}
-  .steps-row{grid-template-columns:1fr;gap:1px;}
-  .stats-grid{grid-template-columns:1fr 1fr;gap:1px;}
-  .testimonials-grid{grid-template-columns:1fr;}
-  .calc-grid{grid-template-columns:1fr;}
-  .cta-box{padding:52px 28px;}
-  .mockup-body{grid-template-columns:1fr 1fr;}
+  .bento-card{padding:24px 16px;}
+  
+  .calc-wrap{padding:24px 16px; margin-top:32px;}
+  .calc-grid{grid-template-columns:minmax(0, 1fr); gap:32px;}
+  .calc-right{padding:24px 16px;}
+  
+  .special-job-wrap{padding:28px 16px;}
+  .steps-row-alt{grid-template-columns:minmax(0, 1fr);}
+  .step-alt-card{padding:24px 16px;}
+  
+  .testimonials-grid{grid-template-columns:minmax(0, 1fr);}
+  .testi-card{padding:24px 16px;}
+  
   footer{flex-direction:column;text-align:center;}
   .footer-links{justify-content:center;}
   .notif-float,.notif-float2{display:none;}
 }
+
 @media(max-width:580px){
-  .stats-grid{grid-template-columns:1fr 1fr;}
-  .mockup-body{grid-template-columns:1fr;}
+  .mockup-body{grid-template-columns:minmax(0, 1fr);}
   .mockup-chats{grid-column:auto;}
 }
 </style>
 </head>
 <body>
 
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
+<div class="app-wrapper">
 
-<nav>
-  <a href="#" class="nav-logo">
-    <div class="logo-icon">💬</div>
-    ChatWork
-  </a>
-  <div class="nav-pill">
-    <span class="status-dot"></span>
-    Open Rekrutmen
-  </div>
-  <div class="nav-right">
-    <a href="#cara-kerja" class="nav-btn nav-btn-ghost">Cara Kerja</a>
-    <a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20ingin%20bergabung%20ChatWork!" target="_blank" class="nav-btn nav-btn-primary">Daftar Gratis →</a>
-  </div>
-</nav>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
 
-<div class="hero">
-  <div class="notif-float">
-    <div class="notif-emoji">🎉</div>
-    <div class="notif-text">
-      <strong>Rina baru saja daftar</strong>
-      <span>2 menit yang lalu · Bandung</span>
-    </div>
-  </div>
-  <div class="notif-float2">
-    <div class="notif2-avatar">💰</div>
-    <div class="notif2-text">
-      <strong>Penghasilan Hari Ini</strong>
-      <span>+Rp 41.600</span>
-    </div>
-  </div>
-
-  <div class="hero-badge">
-    <span class="hero-badge-icon">🔥 500+</span>
-    Anggota Aktif Bergabung
-  </div>
-
-  <h1 class="hero-h1">
-    <span class="grad">Kerja Online,</span>
-    <span class="line2">Penghasilan Nyata.</span>
-  </h1>
-
-  <p class="hero-sub">
-    Freelance chat paling simpel yang bisa kamu mulai hari ini. 
-    Sistem kerja langsung via WhatsApp, balas chat dapat bayaran — tanpa modal!
-  </p>
-
-  <div class="hero-actions">
-    <a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20ingin%20bergabung%20ChatWork!" target="_blank" class="btn-lg btn-green">
-      <span>💬</span> Mulai Sekarang — Gratis
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="logo-icon">💬</div>
+      ChatWork
     </a>
-    <a href="#kalkulator" class="btn-lg btn-outline">
-      Hitung Penghasilan →
-    </a>
-  </div>
-
-  <div class="hero-mockup">
-    <div class="mockup-bar">
-      <div class="mockup-dot"></div>
-      <div class="mockup-dot"></div>
-      <div class="mockup-dot"></div>
-      <span class="mockup-title">Sistem Tracker — ChatWork</span>
+    <div class="nav-pill">
+      <span class="status-dot"></span>
+      Open Rekrutmen
     </div>
-    <div class="mockup-body">
-      <div class="mockup-stat">
-        <div class="ms-label">Penghasilan Hari Ini</div>
-        <div class="ms-val green" id="counterVal">Rp 0</div>
-        <div class="ms-badge up">↑ 23% dari kemarin</div>
+    <div class="nav-right">
+      <a href="#pilih-job" class="nav-btn nav-btn-ghost">Pilih Pekerjaan</a>
+      <a href="#pilih-job" class="nav-btn nav-btn-primary">Daftar Sekarang →</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="notif-float">
+      <div class="notif-emoji">🎉</div>
+      <div class="notif-text">
+        <strong>Rina baru saja daftar</strong>
+        <span>2 menit yang lalu · Job GoPay</span>
       </div>
-      <div class="mockup-stat">
-        <div class="ms-label">Chat Terbalas</div>
-        <div class="ms-val blue" id="counterChat">0</div>
-        <div class="ms-badge neu">dari 50+ masuk</div>
+    </div>
+    <div class="notif-float2">
+      <div class="notif2-avatar">💰</div>
+      <div class="notif2-text">
+        <strong>Penghasilan Hari Ini</strong>
+        <span>+Rp 41.600</span>
       </div>
-      <div class="mockup-stat">
-        <div class="ms-label">Rating Kamu</div>
-        <div class="ms-val amber">⭐ 4.9</div>
-        <div class="ms-badge up">Top Performer</div>
+    </div>
+
+    <div class="hero-badge">
+      <span class="hero-badge-icon">🔥 500+</span>
+      Freelancer Bergabung
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="grad">Kerja Online,</span>
+      <span class="line2">Penghasilan Nyata.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Pilih tugas ringan sesuai keinginanmu. Mulai dari balas chat WhatsApp, pembuatan email, hingga mendaftar e-wallet. Kerjakan dari HP, tanpa modal!
+    </p>
+
+    <div class="hero-actions">
+      <a href="#pilih-job" class="btn-lg btn-green">
+        <span>🚀</span> Lihat Daftar Pekerjaan
+      </a>
+    </div>
+
+    <div class="hero-mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dot"></div>
+        <div class="mockup-dot"></div>
+        <div class="mockup-dot"></div>
+        <span class="mockup-title">Sistem Tracker — ChatWork</span>
       </div>
-      <div class="mockup-chats">
-        <div style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;">Simulasi Pesan via WA</div>
-        <div class="chat-row">
-          <div class="chat-avatar" style="background:rgba(99,102,241,0.15);color:#818CF8;">A</div>
-          <div class="chat-info">
-            <div class="chat-name">Anisa</div>
-            <div class="chat-msg">Halo kak, mau tanya soal produk...</div>
+      <div class="mockup-body">
+        <div class="mockup-stat">
+          <div class="ms-label">Penghasilan Hari Ini</div>
+          <div class="ms-val green" id="counterVal">Rp 0</div>
+          <div class="ms-badge up">↑ 23% dari kemarin</div>
+        </div>
+        <div class="mockup-stat">
+          <div class="ms-label">Total Task Selesai</div>
+          <div class="ms-val blue" id="counterChat">0</div>
+          <div class="ms-badge neu">WA & Gmail</div>
+        </div>
+        <div class="mockup-stat">
+          <div class="ms-label">Rating Kamu</div>
+          <div class="ms-val amber">⭐ 4.9</div>
+          <div class="ms-badge up">Top Performer</div>
+        </div>
+        <div class="mockup-chats">
+          <div style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;">Simulasi Pesan via WA</div>
+          <div class="chat-row">
+            <div class="chat-avatar" style="background:rgba(99,102,241,0.15);color:#818CF8;">A</div>
+            <div class="chat-info">
+              <div class="chat-name">Admin WA Center</div>
+              <div class="chat-msg">Tugas Gmail kamu valid kak. Fee 10k udah cair ya!</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">2m</div>
+              <div class="chat-badge">1</div>
+            </div>
           </div>
-          <div class="chat-meta">
-            <div class="chat-time">2m</div>
-            <div class="chat-badge">3</div>
-          </div>
-        </div>
-        <div class="chat-row">
-          <div class="chat-avatar" style="background:rgba(0,217,165,0.12);color:var(--green);">B</div>
-          <div class="chat-info">
-            <div class="chat-name">Budi</div>
-            <div class="chat-msg">Makasih kak udah bantu ya!</div>
-          </div>
-          <div class="chat-meta">
-            <div class="chat-time">15m</div>
-          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="stats-section">
-  <div class="stats-grid">
-    <div class="stat-card">
-      <span class="stat-num"><span class="stat-accent" data-count="500">0</span>+</span>
-      <div class="stat-lbl">Anggota Aktif</div>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num"><span data-count="50">0</span>+</span>
-      <div class="stat-lbl">Chat per Hari</div>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num"><span class="stat-accent" data-count="100">0</span>%</span>
-      <div class="stat-lbl">Lewat WhatsApp</div>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num"><span data-count="0">0</span></span>
-      <div class="stat-lbl">Modal Awal</div>
-    </div>
-  </div>
-</div>
-
-<section class="section" id="fitur">
-  <div class="section-eyebrow">Kenapa ChatWork</div>
-  <h2 class="section-h2">Sistem terintegrasi<br>langsung ke <span class="hl">WhatsApp</span></h2>
-  <p class="section-sub">Dirancang supaya kamu langsung bisa kerja dari aplikasi chatting favoritmu tanpa pusing install macam-macam.</p>
-
-  <div class="bento">
-    <div class="bento-card bento-wide" style="transition-delay:.05s">
-      <div class="bento-icon bi-green">💬</div>
-      <div class="bento-title">Balas Chat = Dapat Uang</div>
-      <div class="bento-desc">Sistem bayar per-chat yang transparan. Setiap chat WhatsApp yang kamu balas langsung tercatat dan dihitung otomatis oleh sistem kami.</div>
-      <div class="mini-chat">
-        <div class="mc-row">
-          <div class="mc-bubble l">Kak, produk ini ada stok?</div>
-        </div>
-        <div class="mc-row r">
-          <div class="mc-bubble r">Ada kak! Mau order sekarang?</div>
-        </div>
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-num"><span class="stat-accent" data-count="500">0</span>+</span>
+        <div class="stat-lbl">Anggota Aktif</div>
       </div>
-    </div>
-
-    <div class="bento-card" style="transition-delay:.1s">
-      <div class="bento-icon bi-blue">⏰</div>
-      <div class="bento-title">Jadwal 100% Bebas</div>
-      <div class="bento-desc">Tidak ada absensi. Cukup online di WA. Kamu yang pegang kendali waktu kerja sepenuhnya.</div>
-      <div class="bento-pills">
-        <span class="pill">🌅 Pagi</span>
-        <span class="pill">🌙 Malam</span>
+      <div class="stat-card">
+        <span class="stat-num"><span data-count="3">0</span></span>
+        <div class="stat-lbl">Pilihan Job</div>
       </div>
-    </div>
-
-    <div class="bento-card" style="transition-delay:.15s">
-      <div class="bento-icon bi-amber">📱</div>
-      <div class="bento-title">Cukup HP & WA</div>
-      <div class="bento-desc">Tidak perlu laptop atau aplikasi tambahan. HP yang kamu pegang sekarang sudah lebih dari cukup.</div>
-      <div class="bento-big-num">2</div>
-      <div class="bento-tag">Modal yang kamu butuh</div>
-    </div>
-
-    <div class="bento-card bento-tall" style="transition-delay:.2s">
-      <div class="bento-icon bi-green">📈</div>
-      <div class="bento-title">Performa Otomatis</div>
-      <div class="bento-desc">Sistem kami otomatis merekap seberapa cepat dan sering kamu membalas pesan klien melalui nomor WhatsApp-mu.</div>
-      <div class="progress-rows">
-        <div class="prog-row">
-          <div class="prog-label"><span>Chat Terbalas</span><span>87%</span></div>
-          <div class="prog-track"><div class="prog-fill" style="--w:.87"></div></div>
-        </div>
-        <div class="prog-row">
-          <div class="prog-label"><span>Kecepatan Respon</span><span>95%</span></div>
-          <div class="prog-track"><div class="prog-fill" style="--w:.95"></div></div>
-        </div>
-        <div class="prog-row">
-          <div class="prog-label"><span>Tingkat Online</span><span>79%</span></div>
-          <div class="prog-track"><div class="prog-fill" style="--w:.79"></div></div>
-        </div>
+      <div class="stat-card">
+        <span class="stat-num"><span class="stat-accent" data-count="100">0</span>%</span>
+        <div class="stat-lbl">Terbukti Membayar</div>
       </div>
-    </div>
-
-    <div class="bento-card" style="transition-delay:.25s">
-      <div class="bento-icon bi-pink">🎓</div>
-      <div class="bento-title">Tanpa Pengalaman</div>
-      <div class="bento-desc">Semua dipandu dari nol lewat chat admin. Kami siapkan template teks agar kamu siap balas.</div>
-    </div>
-
-    <div class="bento-card" style="transition-delay:.3s">
-      <div class="bento-icon bi-blue">🏠</div>
-      <div class="bento-title">Full Remote</div>
-      <div class="bento-desc">Kerja dari kamar, dari kafe, dari mana saja. Selama WA aktif dan ada sinyal, kamu bisa kerja.</div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="cara-kerja">
-  <div class="section-eyebrow">Cara Bergabung</div>
-  <h2 class="section-h2">Mulai kerja dalam<br><span class="hl">3 langkah</span> mudah</h2>
-  <p class="section-sub">Tidak pakai ribet. Dalam hitungan menit, WhatsApp-mu siap dipakai untuk mengumpulkan penghasilan tambahan.</p>
-
-  <div class="steps-row">
-    <div class="step-card" style="transition-delay:.05s">
-      <div class="step-num">LANGKAH 01</div>
-      <span class="step-icon">👋</span>
-      <div class="step-title">Hubungi Admin</div>
-      <div class="step-desc">Klik tombol daftar untuk chat dengan WhatsApp admin resmi kami. Tidak perlu CV, cukup bilang kamu mau daftar.</div>
-    </div>
-    <div class="step-card" style="transition-delay:.15s">
-      <div class="step-num">LANGKAH 02</div>
-      <span class="step-icon">🔗</span>
-      <div class="step-title">Integrasi WhatsApp</div>
-      <div class="step-desc">Nomor WhatsApp-mu akan ditambahkan ke sistem kami. Kamu juga akan diberikan template cara menjawab yang benar.</div>
-    </div>
-    <div class="step-card" style="transition-delay:.25s">
-      <div class="step-num">LANGKAH 03</div>
-      <span class="step-icon">💸</span>
-      <div class="step-title">Mulai Balas & Terima Bayaran</div>
-      <div class="step-desc">Chat akan mulai masuk ke WA kamu. Balas dengan sopan, dan penghasilan otomatis terkumpul untuk dicairkan mingguan!</div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="kalkulator">
-  <div class="section-eyebrow">Kalkulator Penghasilan</div>
-  <h2 class="section-h2">Hitung potensi<br><span class="hl">penghasilanmu</span></h2>
-  <p class="section-sub">Geser slider di bawah dan lihat berapa yang bisa kamu hasilkan sesuai tingkat aktivitasmu membalas WA.</p>
-
-  <div class="calc-wrap">
-    <div class="calc-grid">
-      <div class="calc-left">
-        <div class="range-group">
-          <div class="range-header">
-            <span class="range-label">Chat yang dibalas per hari</span>
-            <span class="range-val" id="chatVal">50</span>
-          </div>
-          <input type="range" id="chatSlider" min="10" max="150" value="50" step="5">
-          <div class="range-note">Estimasi: 50+ chat masuk per hari tersedia</div>
-        </div>
-        <div class="range-group">
-          <div class="range-header">
-            <span class="range-label">Jam aktif per hari</span>
-            <span class="range-val" id="hourVal">5 jam</span>
-          </div>
-          <input type="range" id="hourSlider" min="1" max="12" value="5" step="1">
-          <div class="range-note">Semakin lama online di WA, semakin banyak chat masuk</div>
-        </div>
-        <div style="background:rgba(0,217,165,0.06);border:1px solid rgba(0,217,165,0.15);border-radius:12px;padding:16px 20px;font-size:13.5px;color:var(--muted);line-height:1.7;">
-          💡 <strong style="color:var(--text);">Catatan Transparan:</strong> Gaji dihitung pasti <strong style="color:var(--green);">Rp 800 per chat</strong> yang dibalas. Jam online tidak mengubah tarif dasar, tapi memperbesar peluang dapat lebih banyak chat.
-        </div>
-      </div>
-      <div class="calc-right">
-        <div class="calc-result-label">Estimasi Per Hari</div>
-        <div class="calc-result-num" id="resultDaily">Rp 40.000</div>
-        <div class="calc-result-period">berdasarkan aktivitasmu</div>
-        <div class="calc-result-monthly">
-          <div class="calc-result-monthly-label">Estimasi Per Bulan (30 hari)</div>
-          <div class="calc-result-monthly-num" id="resultMonthly">Rp 1.200.000</div>
-        </div>
-        <div style="margin-top:24px;">
-          <a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20mau%20daftar%20ChatWork!" target="_blank" class="btn-lg btn-green" style="width:100%;justify-content:center;">
-            Daftar & Mulai Sekarang →
-          </a>
-        </div>
+      <div class="stat-card">
+        <span class="stat-num"><span data-count="0">0</span></span>
+        <div class="stat-lbl">Modal Awal</div>
       </div>
     </div>
   </div>
-</section>
 
-<section class="section" id="testimoni">
-  <div class="section-eyebrow">Cerita Anggota</div>
-  <h2 class="section-h2">Mereka sudah<br><span class="hl">merasakan hasilnya</span></h2>
-  <div class="testimonials-grid">
-    <div class="testi-card" style="transition-delay:.05s">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Paling seneng kerjanya cuma dari WA. Ga usah pake login web apa-apa. Sambil tiduran bales chat orang, hari Jumat cair ke DANA."</p>
-      <div class="testi-author">
-        <div class="testi-avatar" style="background:rgba(99,102,241,0.15);color:#818CF8;">S</div>
-        <div>
-          <div class="testi-name">Sari Dewi</div>
-          <div class="testi-role">Mahasiswi · Bandung</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card" style="transition-delay:.15s">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Awalnya ngira penipuan krn gratis. Pas dicoba, beneran nyambung ke WA kita dan gajinya ditransfer lancar. Lumayan buat ibu rumah tangga."</p>
-      <div class="testi-author">
-        <div class="testi-avatar" style="background:rgba(0,217,165,0.12);color:var(--green);">N</div>
-        <div>
-          <div class="testi-name">Nur Hasanah</div>
-          <div class="testi-role">Ibu Rumah Tangga · Surabaya</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card" style="transition-delay:.25s">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Template jawabannya udah disediain sama admin. Kita tinggal copy paste aja dari HP. Walau 800 perak per chat, kalau rajin seminggu lumayan banget buat tambahan jajan."</p>
-      <div class="testi-author">
-        <div class="testi-avatar" style="background:rgba(245,158,11,0.12);color:var(--amber);">R</div>
-        <div>
-          <div class="testi-name">Rizky Pratama</div>
-          <div class="testi-role">Pelajar SMK · Jakarta</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="section" id="pilih-job">
+    <div class="section-eyebrow">Daftar Pekerjaan</div>
+    <h2 class="section-h2">Pilih tugas yang <span class="hl">paling cocok</span> buatmu</h2>
+    <p class="section-sub">Tiga pilihan tugas ringan yang bisa kamu kerjakan sekarang juga. Pilih satu atau ambil semuanya untuk penghasilan maksimal!</p>
 
-<section class="section" id="faq">
-  <div class="section-eyebrow">Bantuan & FAQ</div>
-  <h2 class="section-h2">Pertanyaan yang sering <span class="hl">diajukan</span></h2>
-  <div class="faq-grid">
-    <div class="faq-card">
-      <div class="faq-q">1. Apakah pendaftaran ini benar-benar gratis?</div>
-      <div class="faq-a">Ya, 100% gratis. Kami tidak akan pernah meminta biaya pendaftaran, uang deposit, atau biaya admin apa pun di awal maupun di akhir. Jika ada yang meminta uang mengatasnamakan kami, itu adalah penipuan.</div>
-    </div>
-    <div class="faq-card">
-      <div class="faq-q">2. Bagaimana cara kerja sistem integrasi WA ini?</div>
-      <div class="faq-a">Kamu tidak perlu mengunduh aplikasi atau masuk ke web tertentu. Setelah mendaftar, nomor WA kamu akan masuk database sistem kami. Pesan pelanggan akan langsung masuk ke WhatsApp-mu dan kamu tinggal membalasnya dari sana.</div>
-    </div>
-    <div class="faq-card">
-      <div class="faq-q">3. Bagaimana sistem pembayaran dan kapan gajian?</div>
-      <div class="faq-a">Setiap chat yang berhasil kamu respon akan tercatat otomatis. Kamu dibayar Rp 800 per chat. Gaji akan dicairkan secara rutin setiap akhir minggu dan bisa ditransfer ke Rekening Bank atau E-Wallet pilihanmu (GoPay, DANA, OVO).</div>
-    </div>
-    <div class="faq-card">
-      <div class="faq-q">4. Apakah ini aman untuk privasi WhatsApp saya?</div>
-      <div class="faq-a">Sangat aman. Kami hanya merutekan (mengirimkan) pesan terkait pekerjaan ke WhatsApp kamu. Kami tidak memiliki akses ke pesan pribadi kamu sama sekali. Semuanya murni hanya bertukar chat.</div>
-    </div>
-  </div>
-</section>
-
-<div class="cta-section" id="daftar">
-  <div class="cta-box">
-    <div class="cta-inner">
-      <div class="cta-badge">
-        <span class="status-dot"></span> Pendaftaran Dibuka Sekarang
-      </div>
-      <h2 class="cta-h2">Siap mulai<br><span class="hl">penghasilan pertamamu?</span></h2>
-      <p class="cta-sub">Bergabung gratis, langsung pakai WhatsApp-mu, dan tim support siap bantu 24 jam. Tidak ada alasan untuk menunda.</p>
-      <div class="cta-actions">
-        <a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20mau%20daftar%20ChatWork!" target="_blank" class="btn-lg btn-green" style="font-size:16px;padding:17px 40px;">
-          💬 Daftar via WhatsApp — Gratis
+    <div class="job-grid">
+      <div class="job-card" style="transition-delay:.05s">
+        <div class="job-icon-wrap ji-wa">💬</div>
+        <div class="job-title">Admin Chat WA</div>
+        <div class="job-desc">Balas pesan pelanggan via WhatsApp dengan template. Tidak butuh mikir, cukup salin dan tempel. Cair mingguan.</div>
+        <div class="job-price-wrap">
+          <div class="job-price-label">Tarif Gaji</div>
+          <div class="job-price jp-wa">Rp 800</div>
+          <div class="job-unit">per chat dibalas</div>
+        </div>
+        <a href="#detail-wa" class="btn-job btn-wa">
+          Lihat Job WA ↓
         </a>
       </div>
-      <div class="cta-contact-strip">
-        <a href="https://wa.me/6285113036835" class="contact-chip" target="_blank">
-          <div class="chip-icon chip-wa">📱</div>
-          0851 1303 6835
+
+      <div class="job-card" style="transition-delay:.15s">
+        <div class="job-icon-wrap ji-gmail">📧</div>
+        <div class="job-title">Buat Gmail Fresh</div>
+        <div class="job-desc">Buat akun Gmail baru tanpa nomor HP dan serahkan detailnya ke kami. Tidak ada batasan, bikin sebanyak-banyaknya!</div>
+        <div class="job-price-wrap">
+          <div class="job-price-label">Tarif Gaji</div>
+          <div class="job-price jp-gmail">Rp 2k</div>
+          <div class="job-unit">per akun Gmail valid</div>
+        </div>
+        <a href="#detail-gmail" class="btn-job btn-gmail">
+          Lihat Job Gmail ↓
         </a>
-        <div style="width:1px;height:28px;background:var(--border);"></div>
-        <a href="https://www.tiktok.com/@xinehuia" class="contact-chip" target="_blank">
-          <div class="chip-icon chip-tt">🎵</div>
-          @xinehuia di TikTok
+      </div>
+
+      <div class="job-card" style="transition-delay:.25s">
+        <div class="job-icon-wrap ji-gopay">💳</div>
+        <div class="job-title">Daftar GoPay</div>
+        <div class="job-desc">Daftar akun GoPay baru pakai link referal kami. Gak perlu jualan, cuma daftar sukses, langsung cair ke e-wallet kamu.</div>
+        <div class="job-price-wrap">
+          <div class="job-price-label">Bonus Instan</div>
+          <div class="job-price jp-gopay">Rp 10k</div>
+          <div class="job-unit">sekali daftar & cair</div>
+        </div>
+        <a href="#detail-gopay" class="btn-job btn-gopay">
+          Lihat Job GoPay ↓
         </a>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<footer>
-  <div class="footer-left">
-    <div class="logo-icon" style="width:28px;height:28px;font-size:13px;">💬</div>
-    <span style="font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;">ChatWork</span>
-  </div>
-  <div class="footer-copy">© 2025 ChatWork · Open Freelance Chat</div>
-  <div class="footer-links">
-    <a href="#fitur">Fitur</a>
-    <a href="#faq">FAQ</a>
-    <a href="https://wa.me/6285113036835" target="_blank">Kontak</a>
-    <a href="#" style="opacity: 0.6;">Syarat & Ketentuan</a>
-    <a href="#" style="opacity: 0.6;">Kebijakan Privasi</a>
-  </div>
-</footer>
+  <section class="section" id="detail-wa" style="padding-top:60px;">
+    <div class="section-eyebrow">Job #1 : Admin WA</div>
+    <h2 class="section-h2">Detail Kerja:<br>Freelance <span class="hl">Chat WhatsApp</span></h2>
+    <p class="section-sub">Sistem bayar per-chat transparan Rp 800. Tanpa absen, cukup online di WA, kamu yang atur waktu kerjamu.</p>
 
-<a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20mau%20daftar%20ChatWork!" class="fab" target="_blank">
-  💬
-  <span class="fab-tooltip">Chat Admin Sekarang →</span>
+    <div class="bento">
+      <div class="bento-card bento-wide" style="transition-delay:.05s">
+        <div class="bento-icon bi-green">💬</div>
+        <div class="bento-title">Sistem Balas Template</div>
+        <div class="bento-desc">Kami siapkan semua template jawabannya. Kamu tinggal salin sesuai pertanyaan klien yang masuk.</div>
+      </div>
+      <div class="bento-card bento-tall" style="transition-delay:.1s">
+        <div class="bento-icon bi-blue">⏰</div>
+        <div class="bento-title">Kecepatan Respon</div>
+        <div class="bento-desc">Sistem kami merekap seberapa cepat kamu membalas pesan klien.</div>
+        <div class="progress-rows">
+          <div class="prog-row">
+            <div class="prog-label"><span>Tingkat Online</span><span>87%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="--w:.87"></div></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-label"><span>Performa Gaji</span><span>Max</span></div>
+            <div class="prog-track"><div class="prog-fill" style="--w:.95"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bento-card" style="transition-delay:.15s">
+        <div class="bento-icon bi-amber">📱</div>
+        <div class="bento-title">Cukup HP & WA</div>
+        <div class="bento-desc">Tidak perlu PC. HP yang kamu pegang sekarang sudah lebih dari cukup.</div>
+      </div>
+      <div class="bento-card" style="transition-delay:.2s">
+        <div class="bento-icon bi-pink">🏠</div>
+        <div class="bento-title">Full Remote</div>
+        <div class="bento-desc">Kerja dari kamar, kafe, sambil rebahan, asal WA nyala.</div>
+      </div>
+    </div>
+
+    <div class="calc-wrap">
+      <div class="calc-grid">
+        <div class="calc-left">
+          <div style="margin-bottom:20px; font-family:'Outfit'; font-weight:700; font-size:24px;">Simulasi Penghasilan WA</div>
+          <div class="range-group">
+            <div class="range-header">
+              <span class="range-label">Chat yang dibalas per hari</span>
+              <span class="range-val" id="chatVal">50</span>
+            </div>
+            <input type="range" id="chatSlider" min="10" max="150" value="50" step="5">
+            <div class="range-note">Tarif pasti Rp 800 per chat terbalas.</div>
+          </div>
+        </div>
+        <div class="calc-right">
+          <div class="calc-result-label">Estimasi Per Hari</div>
+          <div class="calc-result-num" id="resultDaily">Rp 40.000</div>
+          <div class="calc-result-period">berdasarkan jumlah chat</div>
+          <div class="calc-result-monthly">
+            <div class="calc-result-monthly-label">Estimasi Per Bulan (30 hari)</div>
+            <div class="calc-result-monthly-num" id="resultMonthly">Rp 1.200.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+      <a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20ingin%20daftar%20Freelance%20Chat%20WA" target="_blank" class="btn-lg btn-green">
+        💬 Daftar Job WA Sekarang →
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="detail-gmail" style="padding-top:60px;">
+    <div class="section-eyebrow" style="color:var(--red);">Job #2 : Gmail Fresh</div>
+    <h2 class="section-h2">Cara Kerja:<br><span class="hl" style="background:linear-gradient(135deg,var(--red),#ff8f8a);-webkit-background-clip:text;">Pembuatan Akun Gmail</span></h2>
+    <p class="section-sub">Tugas super simpel! Bikin akun Gmail baru tanpa verifikasi nomor HP, setor ke kami, dan dibayar <strong style="color:var(--text);">Rp 2.000 per akun</strong>. Bikin sebanyak yang kamu mau.</p>
+
+    <div class="special-job-wrap sjw-red">
+      <div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:700;margin-bottom:10px;">Langkah Mengerjakan Tugas Gmail</div>
+      <p style="font-size:14px;color:var(--muted);">Proses pengerjaan cepat, cocok buat isi waktu luang.</p>
+      
+      <div class="steps-row-alt">
+        <div class="step-alt-card" style="transition-delay:.05s">
+          <div class="step-alt-icon sai-red">1</div>
+          <div class="step-alt-title">Buat Email Fresh</div>
+          <div class="step-alt-desc">Gunakan HP-mu untuk membuat akun Gmail baru. Pastikan menggunakan *mode incognito* atau hapus cache jika perlu agar lolos verifikasi nomor HP.</div>
+        </div>
+        <div class="step-alt-card" style="transition-delay:.15s">
+          <div class="step-alt-icon sai-red">2</div>
+          <div class="step-alt-title">Setor Data Akun</div>
+          <div class="step-alt-desc">Catat alamat email dan password yang baru saja kamu buat, lalu kirim format tersebut ke nomor WhatsApp Admin Gmail kami.</div>
+        </div>
+        <div class="step-alt-card" style="transition-delay:.25s">
+          <div class="step-alt-icon sai-red">3</div>
+          <div class="step-alt-title">Pengecekan & Cair</div>
+          <div class="step-alt-desc">Admin akan mengecek validitas akun (bisa login & aman). Setelah valid, fee Rp 2.000 per akun langsung dihitung dan ditransfer ke e-wallet-mu.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-wrap">
+      <div class="calc-grid">
+        <div class="calc-left">
+          <div style="margin-bottom:20px; font-family:'Outfit'; font-weight:700; font-size:24px; color:var(--red);">Simulasi Penghasilan Gmail</div>
+          <div class="range-group">
+            <div class="range-header">
+              <span class="range-label">Target Akun per hari</span>
+              <span class="range-val" id="gmailVal" style="color:var(--red); border-color:rgba(255,95,87,0.2); background:rgba(255,95,87,0.08);">10 Akun</span>
+            </div>
+            <input type="range" id="gmailSlider" class="slider-red" min="1" max="50" value="10" step="1">
+            <div class="range-note">Tarif pasti Rp 2.000 per akun valid.</div>
+          </div>
+        </div>
+        <div class="calc-right">
+          <div class="calc-result-label">Estimasi Per Hari</div>
+          <div class="calc-result-num" id="gmailDaily" style="background:linear-gradient(135deg, var(--red), #ff8f8a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Rp 20.000</div>
+          <div class="calc-result-period">berdasarkan jumlah akun</div>
+          <div class="calc-result-monthly">
+            <div class="calc-result-monthly-label">Estimasi Per Bulan (30 hari)</div>
+            <div class="calc-result-monthly-num" id="gmailMonthly">Rp 600.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+      <a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20ingin%20daftar%20Freelance%20Buat%20Gmail" target="_blank" class="btn-lg" style="background:linear-gradient(135deg, var(--red), #ff5f57); color:#fff; box-shadow:0 6px 30px rgba(255,95,87,0.35);">
+        📧 Daftar Job Gmail Sekarang →
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="detail-gopay" style="padding-top:60px;">
+    <div class="section-eyebrow" style="color:var(--cyan);">Job #3 : Registrasi Cepat</div>
+    <h2 class="section-h2">Bonus Instan:<br><span class="hl" style="background:linear-gradient(135deg,var(--cyan),#6edfff);-webkit-background-clip:text;">Daftar GoPay Cuma-cuma</span></h2>
+    <p class="section-sub">Tugas kilat dengan bayaran terbesar! Daftar akun GoPay baru pakai link khusus kami, proses sukses, langsung <strong style="color:var(--text);">dapat saldo Rp 10.000 instan</strong>.</p>
+
+    <div class="special-job-wrap sjw-cyan">
+      <div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:700;margin-bottom:10px;">Cara Klaim Bonus 10k GoPay</div>
+      <p style="font-size:14px;color:var(--muted);">Hanya berlaku bagi yang belum pernah mendaftar GoPay sebelumnya (pengguna baru).</p>
+      
+      <div class="steps-row-alt">
+        <div class="step-alt-card" style="transition-delay:.05s">
+          <div class="step-alt-icon sai-cyan">📱</div>
+          <div class="step-alt-title">Minta Link Referal</div>
+          <div class="step-alt-desc">Chat admin WA kami dengan menekan tombol job GoPay di atas. Admin akan mengirimkan link *download* aplikasi atau kode referal resmi.</div>
+        </div>
+        <div class="step-alt-card" style="transition-delay:.15s">
+          <div class="step-alt-icon sai-cyan">📝</div>
+          <div class="step-alt-title">Daftar Akun</div>
+          <div class="step-alt-desc">Download GoPay lewat link tersebut dan lakukan pendaftaran. Ikuti prosesnya sampai akun berhasil dibuat dan masuk ke halaman beranda.</div>
+        </div>
+        <div class="step-alt-card" style="transition-delay:.25s">
+          <div class="step-alt-icon sai-cyan">💰</div>
+          <div class="step-alt-title">Klaim Reward</div>
+          <div class="step-alt-desc">Kirim *screenshot* bukti pendaftaran sukses ke Admin. Uang tunai / Saldo Rp 10.000 akan langsung dikirimkan ke kamu cuma-cuma!</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+      <a href="https://wa.me/6285113036835?text=Halo%2C%20saya%20ingin%20daftar%20Freelance%20GoPay" target="_blank" class="btn-lg" style="background:linear-gradient(135deg, var(--cyan), #00a8ff); color:#fff; box-shadow:0 6px 30px rgba(0,194,255,0.35);">
+        💳 Daftar Job GoPay Sekarang →
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="testimoni">
+    <div class="section-eyebrow">Cerita Anggota</div>
+    <h2 class="section-h2">Mereka sudah<br><span class="hl">merasakan hasilnya</span></h2>
+    <div class="testimonials-grid">
+      <div class="testi-card" style="transition-delay:.05s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Paling seneng kerja admin WA. Sambil tiduran bales chat orang, hari Jumat cair ke DANA. Kalau bosen, tinggal bikin akun Gmail."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(99,102,241,0.15);color:#818CF8;">S</div>
+          <div>
+            <div class="testi-name">Sari Dewi</div>
+            <div class="testi-role">Mahasiswi · Bandung</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card" style="transition-delay:.15s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Nyoba iseng daftar GoPay doang, ternyata beneran ditransfer 10rb anjir! Abis itu ketagihan lanjut ngerjain orderan bikin akun Gmail haha lumayan lah."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(0,194,255,0.15);color:var(--cyan);">R</div>
+          <div>
+            <div class="testi-name">Reza K.</div>
+            <div class="testi-role">Pekerja Part-time · Jakarta</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card" style="transition-delay:.25s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Awalnya ngira penipuan krn gratis. Pas dicoba, beneran gajinya ditransfer lancar. Lumayan buat ibu rumah tangga nambah uang belanja."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(0,217,165,0.12);color:var(--green);">N</div>
+          <div>
+            <div class="testi-name">Nur Hasanah</div>
+            <div class="testi-role">Ibu Rumah Tangga · Surabaya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-eyebrow">Bantuan & FAQ</div>
+    <h2 class="section-h2">Pertanyaan yang sering <span class="hl">diajukan</span></h2>
+    <div class="faq-grid">
+      <div class="faq-card">
+        <div class="faq-q">1. Apakah pendaftaran ini benar-benar gratis?</div>
+        <div class="faq-a">Ya, 100% gratis. Kami tidak meminta biaya pendaftaran, uang deposit, atau biaya admin apa pun. Jika ada yang meminta uang mengatasnamakan kami, itu adalah penipuan.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">2. Boleh mengerjakan lebih dari 1 tugas (Job)?</div>
+        <div class="faq-a">Sangat boleh! Kamu bisa membalas chat WA, lalu sambil lalu membuat akun Gmail, dan mengklaim pendaftaran GoPay sekaligus untuk memaksimalkan cuan.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">3. Kapan pembayaran (gajian) dilakukan?</div>
+        <div class="faq-a">Untuk Job WA, bayaran dicairkan mingguan. Untuk Job Gmail, dicairkan saat akun sudah dicek valid. Dan untuk GoPay, 10k instan ditransfer setelah kamu setor bukti daftar sukses.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">4. Apakah ini aman untuk privasi WhatsApp saya?</div>
+        <div class="faq-a">Sangat aman. Untuk Job WA, kami hanya mengirimkan pesan tugas ke nomor kamu, kami tidak punya akses ke pesan pribadimu. Untuk tugas GoPay dan Gmail pun kamu daftarnya di HP-mu sendiri.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">
+      <div class="logo-icon" style="width:28px;height:28px;font-size:13px;">💬</div>
+      <span style="font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;">ChatWork</span>
+    </div>
+    <div class="footer-copy">© 2026 ChatWork · Platform Multi-Freelance Online</div>
+    <div class="footer-links">
+      <a href="#pilih-job">Pekerjaan</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wa.me/6285113036835" target="_blank">Kontak Admin</a>
+    </div>
+  </footer>
+
+</div> <a href="#pilih-job" class="fab">
+  🚀
 </a>
 
 <script>
-/* ── Counter Mockup (Fix 800 per chat) ── */
 (function(){
   let c = 0;
   const vEl = document.getElementById('counterVal');
   const cEl = document.getElementById('counterChat');
   const targetChats = 52; 
-  setTimeout(()=>{
-    const t = setInterval(()=>{
-      c++;
-      let v = c * 800; // Hitungan jujur 800 per chat
-      vEl.textContent = 'Rp ' + v.toLocaleString('id-ID');
-      cEl.textContent = c;
-      if(c >= targetChats) clearInterval(t);
-    }, 45); 
-  }, 1200);
+  if(vEl && cEl) {
+    setTimeout(()=>{
+      const t = setInterval(()=>{
+        c++;
+        let v = c * 800; 
+        vEl.textContent = 'Rp ' + v.toLocaleString('id-ID');
+        cEl.textContent = c;
+        if(c >= targetChats) clearInterval(t);
+      }, 45); 
+    }, 1200);
+  }
 })();
 
-/* ── Count Up on scroll ── */
 const countEls = document.querySelectorAll('[data-count]');
 const countObs = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
@@ -1072,7 +795,6 @@ const countObs = new IntersectionObserver(entries=>{
 },{threshold:.5});
 countEls.forEach(el=>countObs.observe(el));
 
-/* ── Scroll Reveal ── */
 const revObs = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
@@ -1080,9 +802,8 @@ const revObs = new IntersectionObserver(entries=>{
     }
   });
 },{threshold:.12});
-document.querySelectorAll('.bento-card,.step-card,.testi-card').forEach(el=>revObs.observe(el));
+document.querySelectorAll('.bento-card,.step-alt-card,.job-card,.testi-card').forEach(el=>revObs.observe(el));
 
-/* ── Progress bars ── */
 const progObs = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
@@ -1095,36 +816,52 @@ const progObs = new IntersectionObserver(entries=>{
 },{threshold:.2});
 document.querySelectorAll('.progress-rows').forEach(el=>progObs.observe(el));
 
-/* ── Income Calculator (Fix 800 perak) ── */
+function fmt(n){return'Rp '+Math.round(n).toLocaleString('id-ID');}
+
+/* ── Kalkulator WA ── */
 const chatSlider = document.getElementById('chatSlider');
-const hourSlider = document.getElementById('hourSlider');
 const chatVal = document.getElementById('chatVal');
-const hourVal = document.getElementById('hourVal');
 const resultDaily = document.getElementById('resultDaily');
 const resultMonthly = document.getElementById('resultMonthly');
 
-function fmt(n){return'Rp '+Math.round(n).toLocaleString('id-ID');}
-
-function calcIncome(){
+function calcWAIncome(){
   const chats = +chatSlider.value;
-  const hours = +hourSlider.value; 
-  
-  // Rumus murni 800 per chat. Jam aktif tidak memanipulasi perhitungan.
   const perChat = 800;
   const daily = chats * perChat;
   const monthly = daily * 30;
   
   chatVal.textContent = chats;
-  hourVal.textContent = hours + ' jam';
   resultDaily.textContent = fmt(daily);
   resultMonthly.textContent = fmt(monthly);
 }
 
-chatSlider.addEventListener('input', calcIncome);
-hourSlider.addEventListener('input', calcIncome);
-calcIncome();
+if(chatSlider) {
+  chatSlider.addEventListener('input', calcWAIncome);
+  calcWAIncome();
+}
 
-/* ── Bento mouse glow ── */
+/* ── Kalkulator Gmail ── */
+const gmailSlider = document.getElementById('gmailSlider');
+const gmailVal = document.getElementById('gmailVal');
+const gmailDaily = document.getElementById('gmailDaily');
+const gmailMonthly = document.getElementById('gmailMonthly');
+
+function calcGmailIncome(){
+  const accounts = +gmailSlider.value;
+  const perAccount = 2000;
+  const daily = accounts * perAccount;
+  const monthly = daily * 30;
+  
+  gmailVal.textContent = accounts + ' Akun';
+  gmailDaily.textContent = fmt(daily);
+  gmailMonthly.textContent = fmt(monthly);
+}
+
+if(gmailSlider) {
+  gmailSlider.addEventListener('input', calcGmailIncome);
+  calcGmailIncome();
+}
+
 document.querySelectorAll('.bento-card').forEach(card=>{
   card.addEventListener('mousemove',e=>{
     const r=card.getBoundingClientRect();
@@ -1133,7 +870,6 @@ document.querySelectorAll('.bento-card').forEach(card=>{
   });
 });
 
-/* ── Stat cards delay ── */
 document.querySelectorAll('.stat-card').forEach((el,i)=>{
   el.style.transitionDelay=(i*80)+'ms';
 });
